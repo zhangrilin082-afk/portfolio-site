@@ -12,13 +12,22 @@
     <!-- 1. 封面：笔记本 + 唱片 + Project 铁盒 -->
     <section class="section" id="top">
       <img class="section__img" src="01-hero.png" alt="Rilin Zhang — notebook cover, vinyl record and project tin on a wooden desk">
+      <nav class="hotspots" aria-label="Navigation">
+        <a class="hotspot hs-cover-book"  href="#hero-book" aria-label="Open the notebook"></a>
+        <a class="hotspot hs-cover-vinyl" href="#about"     aria-label="About"></a>
+        <a class="hotspot hs-cover-tin"   href="#project"   aria-label="Project"></a>
+      </nav>
     </section>
 
-    <!-- 2. 翻开的书：About 标签 + 马术照片 -->
+    <!-- 2. 翻开的书：介绍页 -->
     <section class="section" id="hero-book">
       <img class="section__img" src="02-hero-book.png" alt="Open notebook with handwritten introduction and a horse riding photo">
+      <nav class="hotspots" aria-label="Navigation">
+        <a class="hotspot hs-intro-vinyl" href="#about"   aria-label="About"></a>
+        <a class="hotspot hs-intro-tin"   href="#project" aria-label="Project"></a>
+      </nav>
       <!-- 标签上的三个词做成可点击的热区 -->
-      <nav class="tag-nav" aria-label="Navigation">
+      <nav class="tag-nav" aria-label="Tag navigation">
         <a class="tag-nav__link tag-nav__link--about"   href="#about"   aria-label="About"></a>
         <a class="tag-nav__link tag-nav__link--project" href="#project" aria-label="Project"></a>
         <a class="tag-nav__link tag-nav__link--contact" href="#project" aria-label="Contact"></a>
@@ -28,11 +37,20 @@
     <!-- 3. About：拍立得 + 长段落 -->
     <section class="section" id="about">
       <img class="section__img" src="03-about.png" alt="About page with polaroid stickers and a handwritten introduction">
+      <nav class="hotspots" aria-label="Navigation">
+        <a class="hotspot hs-about-vinyl" href="#about"     aria-label="About"></a>
+        <a class="hotspot hs-about-book"  href="#hero-book" aria-label="Back to the notebook"></a>
+        <a class="hotspot hs-about-tin"   href="#project"   aria-label="Project"></a>
+      </nav>
     </section>
 
     <!-- 4. Project：记忆铁盒 -->
     <section class="section" id="project">
       <img class="section__img" src="04-project.png" alt="Project tin with band competition photos, horse riding photo and handwritten notes">
+      <nav class="hotspots" aria-label="Navigation">
+        <a class="hotspot hs-project-vinyl" href="#about"     aria-label="About"></a>
+        <a class="hotspot hs-project-book"  href="#hero-book" aria-label="Back to the notebook"></a>
+      </nav>
     </section>
 
   </main>
