@@ -1,0 +1,49 @@
+/* ===== Rilin Zhang Portfolio =====
+   画布尺寸：宽 1440，每个 section 高 900，与 Figma 一致 */
+
+:root {
+  --page-width: 1440;
+  --section-height: 900px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  width: 1440px;
+  margin: 0 auto;
+  background: #d9b98f;            /* 与木纹底色相近，避免两侧露白 */
+  font-family: "Caveat", "Bradley Hand", "Snell Roundhand", cursive;
+}
+
+.section {
+  position: relative;
+  width: 1440px;
+  height: var(--section-height);
+  overflow: hidden;
+}
+
+/* 每个 section 就是 Figma 里的一帧，整张铺满 */
+.section__img {
+  display: block;
+  width: 1440px;
+  height: 900px;
+  object-fit: cover;
+}
+
+/* ===== 标签导航热区（透明，位置对应标签上的手写字）===== */
+.tag-nav__link {
+  position: absolute;
+  display: block;
+  border-radius: 6px;
+  outline: none;
+}
+.tag-nav__link--about   { left: 240px; top: 112px; width: 110px; height: 50px; }
+.tag-nav__link--project { left: 250px; top: 150px; width: 120px; height: 50px; }
+.tag-nav__link--contact { left: 270px; top: 190px; width: 130px; height: 50px; }
+
+.tag-nav__link:hover,
+.tag-nav__link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
