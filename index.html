@@ -8,7 +8,14 @@
 </head>
 <body>
 
-  <!-- 舞台：永远占满整个浏览器窗口，里面的 5 页像一本书一样左右翻 -->
+  <!-- 背景：每一页对应一层模糊放大的木纹，窗口比画布宽/高时露出来的是柔和的木色而不是硬边 -->
+  <div class="bg" data-bg="top"       style="background-image:url('01-hero.jpg')"></div>
+  <div class="bg" data-bg="hero-book" style="background-image:url('02-hero-book.jpg')"></div>
+  <div class="bg" data-bg="about"     style="background-image:url('03-about.jpg')"></div>
+  <div class="bg" data-bg="project"   style="background-image:url('04-project.jpg')"></div>
+  <div class="bg" data-bg="contact"   style="background-image:url('05-contact.jpg')"></div>
+
+  <!-- 舞台：永远占满整个浏览器窗口，里面的 5 页像一本书一样上下翻 -->
   <div class="stage" id="stage">
     <div class="track" id="track">
 
@@ -63,7 +70,7 @@
         </div>
       </section>
 
-      <!-- 5. Contact：信封 + 电话（电话会从上方垂下来）+ 联系方式 -->
+      <!-- 5. Contact：信封 + 电话（电话会从上方垂下来再轻轻摇晃）+ 联系方式 -->
       <section class="page" id="contact">
         <div class="page__inner">
           <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope and a lace note explaining how to reach Rilin on Feishu">
@@ -74,7 +81,7 @@
     </div>
   </div>
 
-  <!-- 右侧页码点 -->
+  <!-- 底部页码点 -->
   <nav class="dots" id="dots" aria-label="Pages">
     <button type="button" data-go="top"        title="Cover"   aria-label="Cover"></button>
     <button type="button" data-go="hero-book"  title="Intro"   aria-label="Intro"></button>
@@ -83,12 +90,13 @@
     <button type="button" data-go="contact"    title="Contact" aria-label="Contact"></button>
   </nav>
 
-  <div class="hint" id="hint">← → 翻页</div>
+  <div class="hint" id="hint">↑ ↓ 翻页</div>
 
   <script>
   (function () {
     var W = 1440, H = 900, GAP = 240;
     var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+    var bgs   = Array.prototype.slice.call(document.querySelectorAll('.bg'));
     var track = document.getElementById('track');
     var dots  = Array.prototype.slice.call(document.querySelectorAll('#dots button'));
     var stage = document.getElementById('stage');
@@ -103,8 +111,8 @@
     function layout(animate) {
       var vw = stage.clientWidth, vh = stage.clientHeight;
       var s = Math.min(vw / W, vh / H);
-      var ox = (vw - W * s) / 2 - current * (W + GAP) * s;
-      var oy = (vh - H * s) / 2;
+      var ox = (vw - W * s) / 2;
+      var oy = (vh - H * s) / 2 - current * (H + GAP) * s;
       if (!animate) track.style.transition = 'none';
       track.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
       if (!animate) { void track.offsetWidth; track.style.transition = ''; }
@@ -116,13 +124,14 @@
       current = i;
       pages.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      bgs.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-bg') === pages[i].id); });
       if (history.replaceState) history.replaceState(null, '', '#' + pages[i].id);
       layout(animate !== false);
       locked = true;
-      setTimeout(function () { locked = false; }, 950);
+      setTimeout(function () { locked = false; }, 1000);
     }
 
-    // 滚轮：一格翻一页
+    // 滚轮：往下一格翻到下一页
     stage.addEventListener('wheel', function (e) {
       e.preventDefault();
       if (locked) return;
@@ -133,23 +142,23 @@
     // 键盘
     document.addEventListener('keydown', function (e) {
       if (locked) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') go(current + 1);
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') go(current - 1);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(current + 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') go(current - 1);
       else if (e.key === 'Home') go(0);
       else if (e.key === 'End') go(pages.length - 1);
     });
 
-    // 触屏左右滑
+    // 触屏上下滑
     var tx = null, ty = null;
     stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
     stage.addEventListener('touchend', function (e) {
       if (tx === null) return;
       var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       tx = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(current + (dy < 0 ? 1 : -1));
     }, { passive: true });
 
-    // 点击物品 / 标签 / 右侧圆点
+    // 点击物品 / 标签 / 底部圆点
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (a) { e.preventDefault(); go(indexOf(a.getAttribute('href').slice(1))); return; }
@@ -168,6 +177,7 @@
     current = start >= 0 ? start : 0;
     pages.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
     dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+    bgs.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-bg') === pages[current].id); });
     layout(false);
     first = false;
     setTimeout(function () { document.getElementById('hint').classList.add('is-hidden'); }, 4000);
