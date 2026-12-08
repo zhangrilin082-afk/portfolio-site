@@ -4,6 +4,7 @@
 :root {
   --page-width: 1440;
   --section-height: 900px;
+  --seam: 80px;                   /* 相邻两页之间渐变融合的高度 */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,62 +33,47 @@ body {
   object-fit: cover;
 }
 
-/* ===== 物品热区：透明按钮，盖在图片里的物品上 =====
-   平时完全看不见；鼠标移上去时，物品本身轻微变亮，
-   再叠一层从中心向外淡出的柔光，没有边框、没有硬边。
-   每个热区的 border-radius 尽量贴合物品形状（黑胶=圆形，本子/铁盒=圆角）。 */
+/* ===== 页与页之间的衔接 =====
+   从第 2 页起，每页往上叠 80px 盖住前一页的底部，
+   同时把自己顶部 80px 做成「透明 → 不透明」的渐变，
+   这样两段木纹是慢慢交融的，看不出拼接线。 */
+.section + .section {
+  margin-top: calc(var(--seam) * -1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--seam));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--seam));
+}
+
+/* ===== 物品热区：完全透明，鼠标移上去没有任何光圈或高亮 ===== */
 .hotspot {
   position: absolute;
   display: block;
   outline: none;
   cursor: pointer;
-  background: radial-gradient(ellipse at center,
-              rgba(255, 255, 255, .16) 0%,
-              rgba(255, 255, 255, .06) 55%,
-              rgba(255, 255, 255, 0) 100%);
-  -webkit-backdrop-filter: brightness(1);
-  backdrop-filter: brightness(1);
-  transition: -webkit-backdrop-filter .18s ease, backdrop-filter .18s ease;
-}
-.hotspot:hover,
-.hotspot:focus-visible {
-  -webkit-backdrop-filter: brightness(1.12) saturate(1.04);
-  backdrop-filter: brightness(1.12) saturate(1.04);
+  background: transparent;
+  border-radius: 18px;
 }
 
 /* --- 第 1 页 封面（01-hero）：本子 → 介绍页 / 黑胶 → About / 铁盒 → Project --- */
-.hs-cover-book  { left: 420px;  top: 10px;  width: 615px; height: 880px; border-radius: 40px; }        /* 笔记本 */
-.hs-cover-vinyl { left: 110px;  top: 460px; width: 360px; height: 360px; border-radius: 50%; }         /* 黑胶（圆形） */
-.hs-cover-tin   { left: 1035px; top: 135px; width: 345px; height: 290px; border-radius: 60px; }        /* Project 铁盒 */
+.hs-cover-book  { left: 420px;  top: 10px;  width: 615px; height: 880px; border-radius: 40px; }
+.hs-cover-vinyl { left: 110px;  top: 460px; width: 360px; height: 360px; border-radius: 50%; }
+.hs-cover-tin   { left: 1035px; top: 135px; width: 345px; height: 290px; border-radius: 60px; }
 
 /* --- 第 2 页 介绍页（02-hero-book）：左边黑胶 → About / 右边铁盒 → Project --- */
 .hs-intro-vinyl { left: 15px;   top: 425px; width: 160px; height: 460px; border-radius: 100px; }
 .hs-intro-tin   { left: 1372px; top: 128px; width: 68px;  height: 305px; border-radius: 60px; }
 
-/* 标签上的三个词：热区收紧到贴着每个词，胶囊形 */
+/* 标签上的三个词：热区贴着每个词 */
 .tag-nav__link {
   position: absolute;
   display: block;
   outline: none;
   cursor: pointer;
   border-radius: 999px;
-  background: radial-gradient(ellipse at center,
-              rgba(255, 255, 255, .22) 0%,
-              rgba(255, 255, 255, .08) 60%,
-              rgba(255, 255, 255, 0) 100%);
-  -webkit-backdrop-filter: brightness(1);
-  backdrop-filter: brightness(1);
-  transition: -webkit-backdrop-filter .18s ease, backdrop-filter .18s ease;
+  background: transparent;
 }
 .tag-nav__link--about   { left: 245px; top: 114px; width: 92px;  height: 40px; }
 .tag-nav__link--project { left: 262px; top: 158px; width: 100px; height: 40px; }
 .tag-nav__link--contact { left: 280px; top: 204px; width: 112px; height: 40px; }
-
-.tag-nav__link:hover,
-.tag-nav__link:focus-visible {
-  -webkit-backdrop-filter: brightness(1.12) saturate(1.04);
-  backdrop-filter: brightness(1.12) saturate(1.04);
-}
 
 /* --- 第 3 页 About（03-about）：左边黑胶 → About / 右上本子 → 介绍页 / 右下铁盒 → Project --- */
 .hs-about-vinyl { left: 0;     top: 0;     width: 345px; height: 900px; border-radius: 0 345px 345px 0; }
@@ -97,3 +83,27 @@ body {
 /* --- 第 4 页 Project（04-project）：左下黑胶 → About / 右上本子 → 介绍页 --- */
 .hs-project-vinyl { left: 0;     top: 445px; width: 220px; height: 455px; border-radius: 0 220px 220px 0; }
 .hs-project-book  { left: 1180px; top: 0;     width: 260px; height: 570px; border-radius: 0 0 0 40px; }
+
+/* ===== 第 5 页 Contact：电话听筒从上方慢慢垂下来 =====
+   电话是独立的一张透明 PNG，叠在底图上原来的位置。
+   页面还没进入视野时，电话藏在画面上方；进入视野后慢慢落下。 */
+.contact-phone {
+  position: absolute;
+  left: 140px;
+  top: 0;
+  width: 180px;
+  height: 690px;
+  pointer-events: none;
+  transform: translateY(-760px);
+  transition: transform 1.8s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.section.is-inview .contact-phone {
+  transform: translateY(0);
+}
+
+/* 尊重系统「减少动态效果」的设置 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .contact-phone { transform: translateY(0); transition: none; }
+}

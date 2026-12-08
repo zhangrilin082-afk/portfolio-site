@@ -53,11 +53,26 @@
       </nav>
     </section>
 
-    <!-- 5. Contact：信封 + 电话 + 联系方式 -->
+    <!-- 5. Contact：信封 + 电话（电话会从上方垂下来）+ 联系方式 -->
     <section class="section" id="contact">
-      <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope, a vintage telephone and a lace note explaining how to reach Rilin on Feishu">
+      <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope and a lace note explaining how to reach Rilin on Feishu">
+      <img class="contact-phone" src="05-contact-phone.png" alt="">
     </section>
 
   </main>
+
+  <script>
+    // Contact 页进入视野时，让电话从上方垂下来；离开后再回来会重新播放
+    (function () {
+      var contact = document.getElementById('contact');
+      if (!contact || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          contact.classList.toggle('is-inview', e.isIntersecting);
+        });
+      }, { threshold: 0.35 });
+      io.observe(contact);
+    })();
+  </script>
 </body>
 </html>
