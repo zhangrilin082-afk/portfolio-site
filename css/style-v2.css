@@ -1,0 +1,229 @@
+/* ===== Rilin Zhang Portfolio =====
+   整屏翻页式网站：每一页是 Figma 里的 1440×900 画板，
+   自动缩放到刚好放进浏览器窗口，页与页之间上下翻动。 */
+
+:root {
+  --page-width: 1440px;
+  --page-height: 900px;
+  --page-gap: 240px;             /* 页与页之间的空隙，翻页时露出模糊木纹背景 */
+  --desk: #d9b98f;
+  --cream: #f6ead9;
+  --ink: #5a3a2a;
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+}
+
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;               /* 不用浏览器滚动条，翻页由脚本控制 */
+  background: var(--desk);
+  font-family: "Caveat", "Bradley Hand", "Snell Roundhand", cursive;
+}
+
+/* ===== 背景：当前页的图片放大 + 模糊，填满整个窗口 =====
+   画布是 16:10，窗口往往是 16:9 或更窄，露出来的边不再是硬邦邦的色块，
+   而是和页面木纹融为一体的柔光。 */
+.bg {
+  position: fixed;
+  inset: -80px;                   /* 比窗口大一圈，避免模糊边缘发白 */
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(1.15) brightness(.96);
+  transform: scale(1.08);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg.is-active { opacity: 1; }
+
+/* ===== 舞台与轨道 ===== */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  animation: stage-in .9s ease .1s forwards;
+}
+@keyframes stage-in { to { opacity: 1; } }
+
+.track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--page-width);
+  height: calc((var(--page-height) + var(--page-gap)) * 5);
+  transform-origin: 0 0;
+  transition: transform .95s cubic-bezier(.77, 0, .18, 1);
+  will-change: transform;
+}
+
+/* ===== 每一页 ===== */
+.page {
+  position: absolute;
+  left: 0;
+  width: var(--page-width);
+  height: var(--page-height);
+  overflow: hidden;
+  box-shadow: 0 0 70px rgba(60, 30, 10, .28);   /* 页面四周一层很淡的阴影，像放在桌上的纸 */
+}
+.page:nth-child(1) { top: calc((var(--page-height) + var(--page-gap)) * 0); }
+.page:nth-child(2) { top: calc((var(--page-height) + var(--page-gap)) * 1); }
+.page:nth-child(3) { top: calc((var(--page-height) + var(--page-gap)) * 2); }
+.page:nth-child(4) { top: calc((var(--page-height) + var(--page-gap)) * 3); }
+.page:nth-child(5) { top: calc((var(--page-height) + var(--page-gap)) * 4); }
+
+/* 入场：还没翻到的页是「偏淡 + 略微放大 + 有点虚」，翻到时像对焦一样清晰展开 */
+.page__inner {
+  position: absolute;
+  inset: 0;
+  opacity: .25;
+  transform: scale(1.05);
+  filter: blur(10px);
+  transition:
+    opacity .9s ease,
+    transform 1.2s var(--ease-soft),
+    filter 1.1s ease;
+}
+.page.is-active .page__inner {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.section__img {
+  display: block;
+  width: var(--page-width);
+  height: var(--page-height);
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center;
+}
+
+/* 当前页的图片会非常缓慢地轻轻放大（Ken Burns），让静止的画面有呼吸感 */
+.page.is-active .section__img {
+  animation: kenburns 16s ease-out forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.035); }
+}
+
+/* ===== 物品热区：完全透明，鼠标移上去没有任何光圈或高亮 ===== */
+.hotspot {
+  position: absolute;
+  display: block;
+  outline: none;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+}
+
+/* --- 1 封面：本子 → 介绍页 / 黑胶 → About / 铁盒 → Project --- */
+.hs-cover-book  { left: 420px;  top: 10px;  width: 615px; height: 880px; border-radius: 40px; }
+.hs-cover-vinyl { left: 110px;  top: 460px; width: 360px; height: 360px; border-radius: 50%; }
+.hs-cover-tin   { left: 1035px; top: 135px; width: 345px; height: 290px; border-radius: 60px; }
+
+/* --- 2 介绍页：左边黑胶 → About / 右边铁盒 → Project --- */
+.hs-intro-vinyl { left: 15px;   top: 425px; width: 160px; height: 460px; border-radius: 100px; }
+.hs-intro-tin   { left: 1372px; top: 128px; width: 68px;  height: 305px; border-radius: 60px; }
+
+/* 标签上的三个词：热区贴着每个词 */
+.tag-nav__link { border-radius: 999px; }
+.tag-nav__link--about   { left: 245px; top: 114px; width: 92px;  height: 40px; }
+.tag-nav__link--project { left: 262px; top: 158px; width: 100px; height: 40px; }
+.tag-nav__link--contact { left: 280px; top: 204px; width: 112px; height: 40px; }
+
+/* --- 3 About：左边黑胶 → About / 右上本子 → 介绍页 / 右下铁盒 → Project --- */
+.hs-about-vinyl { left: 0;     top: 0;     width: 345px; height: 900px; border-radius: 0 345px 345px 0; }
+.hs-about-book  { left: 1295px; top: 0;     width: 145px; height: 240px; border-radius: 0 0 0 40px; }
+.hs-about-tin   { left: 1345px; top: 540px; width: 95px;  height: 305px; border-radius: 60px 0 0 60px; }
+
+/* --- 4 Project：左下黑胶 → About / 右上本子 → 介绍页 --- */
+.hs-project-vinyl { left: 0;     top: 445px; width: 220px; height: 455px; border-radius: 0 220px 220px 0; }
+.hs-project-book  { left: 1180px; top: 0;     width: 260px; height: 570px; border-radius: 0 0 0 40px; }
+
+/* ===== 5 Contact：电话听筒从上方慢慢垂下来，停稳后像挂在电话线上一样轻轻晃两下 ===== */
+.contact-phone {
+  position: absolute;
+  left: 140px;
+  top: 0;
+  width: 180px;
+  height: 690px;
+  pointer-events: none;
+  transform-origin: 50% 0;        /* 以顶部的电话线为轴摆动 */
+  transform: translateY(-760px);
+  transition: transform 1.8s var(--ease-soft);
+  will-change: transform;
+}
+.page.is-active .contact-phone {
+  transform: translateY(0);
+  transition-delay: .5s;          /* 等页面翻到位之后再垂下来 */
+  animation: phone-swing 3.2s ease-in-out 2.4s;   /* 垂落后 0.1 秒开始晃动 */
+}
+@keyframes phone-swing {
+  0%   { transform: translateY(0) rotate(0deg); }
+  20%  { transform: translateY(0) rotate(2.2deg); }
+  45%  { transform: translateY(0) rotate(-1.6deg); }
+  70%  { transform: translateY(0) rotate(.8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ===== 底部页码点 ===== */
+.dots {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 10;
+}
+.dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid rgba(90, 58, 42, .55);
+  border-radius: 50%;
+  background: rgba(246, 234, 217, .7);
+  transition: transform .3s ease, background-color .3s ease;
+}
+.dots button:hover { transform: scale(1.3); }
+.dots button.is-active {
+  background: var(--ink);
+  transform: scale(1.35);
+}
+
+/* ===== 开场提示：几秒后自动淡出 ===== */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(246, 234, 217, .75);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: .04em;
+  pointer-events: none;
+  transition: opacity .8s ease;
+  z-index: 10;
+}
+.hint.is-hidden { opacity: 0; }
+
+/* 尊重系统「减少动态效果」的设置 */
+@media (prefers-reduced-motion: reduce) {
+  .track, .page__inner, .contact-phone, .bg { transition: none !important; }
+  .contact-phone { transform: translateY(0) !important; animation: none !important; }
+  .page.is-active .section__img { animation: none !important; }
+}
+
+/* ===== 鼠标：复古铜色马蹄铁（图片内嵌在 CSS 里，不用额外上传） ===== */
+:root { --cursor-horseshoe: url("data:image/png;base64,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") 14 14, auto; }
+html, body, a, button, .hotspot, .dots button { cursor: var(--cursor-horseshoe); }
