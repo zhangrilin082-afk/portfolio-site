@@ -2,77 +2,176 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1440">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rilin Zhang — Portfolio</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="page">
 
-    <!-- 1. 封面：笔记本 + 唱片 + Project 铁盒 -->
-    <section class="section" id="top">
-      <img class="section__img" src="01-hero.jpg" alt="Rilin Zhang — notebook cover, vinyl record and project tin on a wooden desk">
-      <nav class="hotspots" aria-label="Navigation">
-        <a class="hotspot hs-cover-vinyl" href="#about"     aria-label="About"></a>
-        <a class="hotspot hs-cover-tin"   href="#project"   aria-label="Project"></a>
-        <a class="hotspot hs-cover-book"  href="#hero-book" aria-label="Open the notebook"></a>
-      </nav>
-    </section>
+  <!-- 舞台：永远占满整个浏览器窗口，里面的 5 页像一本书一样左右翻 -->
+  <div class="stage" id="stage">
+    <div class="track" id="track">
 
-    <!-- 2. 翻开的书：介绍页 -->
-    <section class="section" id="hero-book">
-      <img class="section__img" src="02-hero-book.jpg" alt="Open notebook with handwritten introduction and a horse riding photo">
-      <nav class="hotspots" aria-label="Navigation">
-        <a class="hotspot hs-intro-vinyl" href="#about"   aria-label="About"></a>
-        <a class="hotspot hs-intro-tin"   href="#project" aria-label="Project"></a>
-      </nav>
-      <!-- 标签上的三个词做成可点击的热区 -->
-      <nav class="tag-nav" aria-label="Tag navigation">
-        <a class="tag-nav__link tag-nav__link--about"   href="#about"   aria-label="About"></a>
-        <a class="tag-nav__link tag-nav__link--project" href="#project" aria-label="Project"></a>
-        <a class="tag-nav__link tag-nav__link--contact" href="#contact" aria-label="Contact"></a>
-      </nav>
-    </section>
+      <!-- 1. 封面：笔记本 + 唱片 + Project 铁盒 -->
+      <section class="page" id="top">
+        <div class="page__inner">
+          <img class="section__img" src="01-hero.jpg" alt="Rilin Zhang — notebook cover, vinyl record and project tin on a wooden desk">
+          <nav class="hotspots" aria-label="Navigation">
+            <a class="hotspot hs-cover-vinyl" href="#about"     aria-label="About"></a>
+            <a class="hotspot hs-cover-tin"   href="#project"   aria-label="Project"></a>
+            <a class="hotspot hs-cover-book"  href="#hero-book" aria-label="Open the notebook"></a>
+          </nav>
+        </div>
+      </section>
 
-    <!-- 3. About：拍立得 + 长段落 -->
-    <section class="section" id="about">
-      <img class="section__img" src="03-about.jpg" alt="About page with polaroid stickers and a handwritten introduction">
-      <nav class="hotspots" aria-label="Navigation">
-        <a class="hotspot hs-about-vinyl" href="#about"     aria-label="About"></a>
-        <a class="hotspot hs-about-book"  href="#hero-book" aria-label="Back to the notebook"></a>
-        <a class="hotspot hs-about-tin"   href="#project"   aria-label="Project"></a>
-      </nav>
-    </section>
+      <!-- 2. 翻开的书：介绍页 -->
+      <section class="page" id="hero-book">
+        <div class="page__inner">
+          <img class="section__img" src="02-hero-book.jpg" alt="Open notebook with handwritten introduction and a horse riding photo">
+          <nav class="hotspots" aria-label="Navigation">
+            <a class="hotspot hs-intro-vinyl" href="#about"   aria-label="About"></a>
+            <a class="hotspot hs-intro-tin"   href="#project" aria-label="Project"></a>
+          </nav>
+          <nav class="tag-nav" aria-label="Tag navigation">
+            <a class="hotspot tag-nav__link tag-nav__link--about"   href="#about"   aria-label="About"></a>
+            <a class="hotspot tag-nav__link tag-nav__link--project" href="#project" aria-label="Project"></a>
+            <a class="hotspot tag-nav__link tag-nav__link--contact" href="#contact" aria-label="Contact"></a>
+          </nav>
+        </div>
+      </section>
 
-    <!-- 4. Project：记忆铁盒 -->
-    <section class="section" id="project">
-      <img class="section__img" src="04-project.jpg" alt="Project tin with band competition photos, horse riding photo and handwritten notes">
-      <nav class="hotspots" aria-label="Navigation">
-        <a class="hotspot hs-project-vinyl" href="#about"     aria-label="About"></a>
-        <a class="hotspot hs-project-book"  href="#hero-book" aria-label="Back to the notebook"></a>
-      </nav>
-    </section>
+      <!-- 3. About：拍立得 + 长段落 -->
+      <section class="page" id="about">
+        <div class="page__inner">
+          <img class="section__img" src="03-about.jpg" alt="About page with polaroid stickers and a handwritten introduction">
+          <nav class="hotspots" aria-label="Navigation">
+            <a class="hotspot hs-about-vinyl" href="#about"     aria-label="About"></a>
+            <a class="hotspot hs-about-book"  href="#hero-book" aria-label="Back to the notebook"></a>
+            <a class="hotspot hs-about-tin"   href="#project"   aria-label="Project"></a>
+          </nav>
+        </div>
+      </section>
 
-    <!-- 5. Contact：信封 + 电话（电话会从上方垂下来）+ 联系方式 -->
-    <section class="section" id="contact">
-      <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope and a lace note explaining how to reach Rilin on Feishu">
-      <img class="contact-phone" src="05-contact-phone.png" alt="">
-    </section>
+      <!-- 4. Project：记忆铁盒 -->
+      <section class="page" id="project">
+        <div class="page__inner">
+          <img class="section__img" src="04-project.jpg" alt="Project tin with band competition photos, horse riding photo and handwritten notes">
+          <nav class="hotspots" aria-label="Navigation">
+            <a class="hotspot hs-project-vinyl" href="#about"     aria-label="About"></a>
+            <a class="hotspot hs-project-book"  href="#hero-book" aria-label="Back to the notebook"></a>
+          </nav>
+        </div>
+      </section>
 
-  </main>
+      <!-- 5. Contact：信封 + 电话（电话会从上方垂下来）+ 联系方式 -->
+      <section class="page" id="contact">
+        <div class="page__inner">
+          <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope and a lace note explaining how to reach Rilin on Feishu">
+          <img class="contact-phone" src="05-contact-phone.png" alt="">
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 右侧页码点 -->
+  <nav class="dots" id="dots" aria-label="Pages">
+    <button type="button" data-go="top"        title="Cover"   aria-label="Cover"></button>
+    <button type="button" data-go="hero-book"  title="Intro"   aria-label="Intro"></button>
+    <button type="button" data-go="about"      title="About"   aria-label="About"></button>
+    <button type="button" data-go="project"    title="Project" aria-label="Project"></button>
+    <button type="button" data-go="contact"    title="Contact" aria-label="Contact"></button>
+  </nav>
+
+  <div class="hint" id="hint">← → 翻页</div>
 
   <script>
-    // Contact 页进入视野时，让电话从上方垂下来；离开后再回来会重新播放
-    (function () {
-      var contact = document.getElementById('contact');
-      if (!contact || !('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          contact.classList.toggle('is-inview', e.isIntersecting);
-        });
-      }, { threshold: 0.35 });
-      io.observe(contact);
-    })();
+  (function () {
+    var W = 1440, H = 900, GAP = 240;
+    var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+    var track = document.getElementById('track');
+    var dots  = Array.prototype.slice.call(document.querySelectorAll('#dots button'));
+    var stage = document.getElementById('stage');
+    var current = 0, locked = false, first = true;
+
+    function indexOf(id) {
+      for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return i;
+      return -1;
+    }
+
+    // 把 1440×900 的画布缩放到刚好放进窗口，并居中
+    function layout(animate) {
+      var vw = stage.clientWidth, vh = stage.clientHeight;
+      var s = Math.min(vw / W, vh / H);
+      var ox = (vw - W * s) / 2 - current * (W + GAP) * s;
+      var oy = (vh - H * s) / 2;
+      if (!animate) track.style.transition = 'none';
+      track.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+      if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+    }
+
+    function go(i, animate) {
+      i = Math.max(0, Math.min(pages.length - 1, i));
+      if (i === current && !first) { layout(false); return; }
+      current = i;
+      pages.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      if (history.replaceState) history.replaceState(null, '', '#' + pages[i].id);
+      layout(animate !== false);
+      locked = true;
+      setTimeout(function () { locked = false; }, 950);
+    }
+
+    // 滚轮：一格翻一页
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      if (locked) return;
+      if (e.deltaY > 30 || e.deltaX > 30) go(current + 1);
+      else if (e.deltaY < -30 || e.deltaX < -30) go(current - 1);
+    }, { passive: false });
+
+    // 键盘
+    document.addEventListener('keydown', function (e) {
+      if (locked) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') go(current + 1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') go(current - 1);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(pages.length - 1);
+    });
+
+    // 触屏左右滑
+    var tx = null, ty = null;
+    stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // 点击物品 / 标签 / 右侧圆点
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) { e.preventDefault(); go(indexOf(a.getAttribute('href').slice(1))); return; }
+      var b = e.target.closest('[data-go]');
+      if (b) go(indexOf(b.getAttribute('data-go')));
+    });
+
+    window.addEventListener('resize', function () { layout(false); });
+    window.addEventListener('hashchange', function () {
+      var i = indexOf(location.hash.slice(1));
+      if (i >= 0 && i !== current) go(i);
+    });
+
+    // 启动：根据网址里的 #about 之类决定初始页
+    var start = indexOf(location.hash.slice(1));
+    current = start >= 0 ? start : 0;
+    pages.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
+    dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+    layout(false);
+    first = false;
+    setTimeout(function () { document.getElementById('hint').classList.add('is-hidden'); }, 4000);
+  })();
   </script>
 </body>
 </html>
