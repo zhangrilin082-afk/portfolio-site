@@ -4,40 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rilin Zhang — Portfolio</title>
-  <link rel="stylesheet" href="css/style-v2.css">
+  <link rel="stylesheet" href="css/style-v3.css">
 </head>
 <body>
 
-  <!-- 背景：每一页对应一层模糊放大的木纹，窗口比画布宽/高时露出来的是柔和的木色而不是硬边 -->
-  <div class="bg" data-bg="top"       style="background-image:url('01-hero.jpg')"></div>
-  <div class="bg" data-bg="hero-book" style="background-image:url('02-hero-book.jpg')"></div>
-  <div class="bg" data-bg="about"     style="background-image:url('03-about.jpg')"></div>
-  <div class="bg" data-bg="project"   style="background-image:url('04-project.jpg')"></div>
+  <div class="bg" data-bg="top"       style="background-image:url('01-hero-v2.jpg')"></div>
+  <div class="bg" data-bg="hero-book" style="background-image:url('02-hero-book-v2.jpg')"></div>
+  <div class="bg" data-bg="about"     style="background-image:url('03-about-v2.jpg')"></div>
+  <div class="bg" data-bg="project"   style="background-image:url('04-project-v2.jpg')"></div>
   <div class="bg" data-bg="contact"   style="background-image:url('05-contact.jpg')"></div>
 
-  <!-- 舞台：永远占满整个浏览器窗口，里面的 5 页像一本书一样上下翻 -->
   <div class="stage" id="stage">
     <div class="track" id="track">
 
-      <!-- 1. 封面：笔记本 + 唱片 + Project 铁盒 -->
       <section class="page" id="top">
         <div class="page__inner">
-          <img class="section__img" src="01-hero.jpg" alt="Rilin Zhang — notebook cover, vinyl record and project tin on a wooden desk">
+          <img class="section__img" src="01-hero-v2.jpg" alt="Rilin Zhang — notebook cover, vinyl record and project tin on a wooden desk">
           <nav class="hotspots" aria-label="Navigation">
-            <a class="hotspot hs-cover-vinyl" href="#about"     aria-label="About"></a>
-            <a class="hotspot hs-cover-tin"   href="#project"   aria-label="Project"></a>
-            <a class="hotspot hs-cover-book"  href="#hero-book" aria-label="Open the notebook"></a>
+            <img class="el el-c-book"  src="el-c-book.png"  alt="">
+            <img class="el el-c-tin"   src="el-c-tin.png"   alt="">
+            <img class="el el-c-vinyl" src="el-c-vinyl.png" alt="">
+            <a class="hotspot hs-cover-vinyl" data-el="el-c-vinyl" href="#about"     aria-label="About"></a>
+            <a class="hotspot hs-cover-tin"   data-el="el-c-tin" href="#project"   aria-label="Project"></a>
+            <a class="hotspot hs-cover-book"  data-el="el-c-book" href="#hero-book" aria-label="Open the notebook"></a>
           </nav>
         </div>
       </section>
 
-      <!-- 2. 翻开的书：介绍页 -->
       <section class="page" id="hero-book">
         <div class="page__inner">
-          <img class="section__img" src="02-hero-book.jpg" alt="Open notebook with handwritten introduction and a horse riding photo">
+          <img class="section__img" src="02-hero-book-v2.jpg" alt="Open notebook with handwritten introduction and a horse riding photo">
           <nav class="hotspots" aria-label="Navigation">
             <a class="hotspot hs-intro-vinyl" href="#about"   aria-label="About"></a>
-            <a class="hotspot hs-intro-tin"   href="#project" aria-label="Project"></a>
+            <img class="el el-i-tin" src="el-i-tin.png" alt="">
+            <a class="hotspot hs-intro-tin"   data-el="el-i-tin" href="#project" aria-label="Project"></a>
           </nav>
           <nav class="tag-nav" aria-label="Tag navigation">
             <a class="hotspot tag-nav__link tag-nav__link--about"   href="#about"   aria-label="About"></a>
@@ -47,30 +47,31 @@
         </div>
       </section>
 
-      <!-- 3. About：拍立得 + 长段落 -->
       <section class="page" id="about">
         <div class="page__inner">
-          <img class="section__img" src="03-about.jpg" alt="About page with polaroid stickers and a handwritten introduction">
+          <img class="section__img" src="03-about-v2.jpg" alt="About page with polaroid stickers and a handwritten introduction">
           <nav class="hotspots" aria-label="Navigation">
             <a class="hotspot hs-about-vinyl" href="#about"     aria-label="About"></a>
-            <a class="hotspot hs-about-book"  href="#hero-book" aria-label="Back to the notebook"></a>
-            <a class="hotspot hs-about-tin"   href="#project"   aria-label="Project"></a>
+            <img class="el el-a-book" src="el-a-book.png" alt="">
+            <img class="el el-a-tin"  src="el-a-tin.png"  alt="">
+            <a class="hotspot hs-about-book"  data-el="el-a-book" href="#hero-book" aria-label="Back to the notebook"></a>
+            <a class="hotspot hs-about-tin"   data-el="el-a-tin" href="#project"   aria-label="Project"></a>
           </nav>
         </div>
       </section>
 
-      <!-- 4. Project：记忆铁盒 -->
       <section class="page" id="project">
         <div class="page__inner">
-          <img class="section__img" src="04-project.jpg" alt="Project tin with band competition photos, horse riding photo and handwritten notes">
+          <img class="section__img" src="04-project-v2.jpg" alt="Project tin with band competition photos, horse riding photo and handwritten notes">
           <nav class="hotspots" aria-label="Navigation">
-            <a class="hotspot hs-project-vinyl" href="#about"     aria-label="About"></a>
-            <a class="hotspot hs-project-book"  href="#hero-book" aria-label="Back to the notebook"></a>
+            <img class="el el-p-vinyl" src="el-p-vinyl.png" alt="">
+            <img class="el el-p-book"   src="el-p-book.png"   alt="">
+            <a class="hotspot hs-project-vinyl" data-el="el-p-vinyl" href="#about"     aria-label="About"></a>
+            <a class="hotspot hs-project-book"  data-el="el-p-book" href="#hero-book" aria-label="Back to the notebook"></a>
           </nav>
         </div>
       </section>
 
-      <!-- 5. Contact：信封 + 电话（电话会从上方垂下来再轻轻摇晃）+ 联系方式 -->
       <section class="page" id="contact">
         <div class="page__inner">
           <img class="section__img" src="05-contact.jpg" alt="Contact page with a red envelope and a lace note explaining how to reach Rilin on Feishu">
@@ -81,7 +82,6 @@
     </div>
   </div>
 
-  <!-- 底部页码点 -->
   <nav class="dots" id="dots" aria-label="Pages">
     <button type="button" data-go="top"        title="Cover"   aria-label="Cover"></button>
     <button type="button" data-go="hero-book"  title="Intro"   aria-label="Intro"></button>
@@ -107,7 +107,6 @@
       return -1;
     }
 
-    // 把 1440×900 的画布缩放到刚好放进窗口，并居中
     function layout(animate) {
       var vw = stage.clientWidth, vh = stage.clientHeight;
       var s = Math.min(vw / W, vh / H);
@@ -131,7 +130,6 @@
       setTimeout(function () { locked = false; }, 1000);
     }
 
-    // 滚轮：往下一格翻到下一页
     stage.addEventListener('wheel', function (e) {
       e.preventDefault();
       if (locked) return;
@@ -139,7 +137,6 @@
       else if (e.deltaY < -30 || e.deltaX < -30) go(current - 1);
     }, { passive: false });
 
-    // 键盘
     document.addEventListener('keydown', function (e) {
       if (locked) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(current + 1);
@@ -148,7 +145,6 @@
       else if (e.key === 'End') go(pages.length - 1);
     });
 
-    // 触屏上下滑
     var tx = null, ty = null;
     stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
     stage.addEventListener('touchend', function (e) {
@@ -158,12 +154,18 @@
       if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(current + (dy < 0 ? 1 : -1));
     }, { passive: true });
 
-    // 点击物品 / 标签 / 底部圆点
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (a) { e.preventDefault(); go(indexOf(a.getAttribute('href').slice(1))); return; }
       var b = e.target.closest('[data-go]');
       if (b) go(indexOf(b.getAttribute('data-go')));
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.hotspot[data-el]'), function (h) {
+      var el = document.querySelector('.' + h.getAttribute('data-el'));
+      if (!el) return;
+      h.addEventListener('mouseenter', function () { el.classList.add('is-hover'); });
+      h.addEventListener('mouseleave', function () { el.classList.remove('is-hover'); });
     });
 
     window.addEventListener('resize', function () { layout(false); });
@@ -172,7 +174,6 @@
       if (i >= 0 && i !== current) go(i);
     });
 
-    // 启动：根据网址里的 #about 之类决定初始页
     var start = indexOf(location.hash.slice(1));
     current = start >= 0 ? start : 0;
     pages.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
