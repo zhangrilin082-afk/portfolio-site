@@ -1,4 +1,7 @@
-/* ===== Rilin Zhang Portfolio ===== */
+/* ===== Rilin Zhang Portfolio =====
+   整屏翻页式网站：每一页是 Figma 里的 1440×900 画板，
+   自动缩放到刚好放进浏览器窗口，页与页之间上下翻动。 */
+
 :root {
   --page-width: 1440px;
   --page-height: 900px;
@@ -8,7 +11,209 @@
   --ink: #5a3a2a;
   --ease-soft: cubic-bezier(.22, 1, .36, 1);
 }
-@import url("style-v2.css");
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--desk);
+  font-family: "Caveat", "Bradley Hand", "Snell Roundhand", cursive;
+}
+
+/* ===== 背景：当前页的图片放大 + 模糊，填满整个窗口 ===== */
+.bg {
+  position: fixed;
+  inset: -80px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(1.15) brightness(.96);
+  transform: scale(1.08);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg.is-active { opacity: 1; }
+
+/* ===== 舞台与轨道 ===== */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  animation: stage-in .9s ease .1s forwards;
+}
+@keyframes stage-in { to { opacity: 1; } }
+
+.track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--page-width);
+  height: calc((var(--page-height) + var(--page-gap)) * 5);
+  transform-origin: 0 0;
+  transition: transform .95s cubic-bezier(.77, 0, .18, 1);
+  will-change: transform;
+}
+
+/* ===== 每一页 ===== */
+.page {
+  position: absolute;
+  left: 0;
+  width: var(--page-width);
+  height: var(--page-height);
+  overflow: hidden;
+  box-shadow: 0 0 70px rgba(60, 30, 10, .28);
+}
+.page:nth-child(1) { top: calc((var(--page-height) + var(--page-gap)) * 0); }
+.page:nth-child(2) { top: calc((var(--page-height) + var(--page-gap)) * 1); }
+.page:nth-child(3) { top: calc((var(--page-height) + var(--page-gap)) * 2); }
+.page:nth-child(4) { top: calc((var(--page-height) + var(--page-gap)) * 3); }
+.page:nth-child(5) { top: calc((var(--page-height) + var(--page-gap)) * 4); }
+
+/* 入场：还没翻到的页是「偏淡 + 略微放大 + 有点虚」，翻到时像对焦一样清晰展开 */
+.page__inner {
+  position: absolute;
+  inset: 0;
+  opacity: .25;
+  transform: scale(1.05);
+  filter: blur(10px);
+  transition:
+    opacity .9s ease,
+    transform 1.2s var(--ease-soft),
+    filter 1.1s ease;
+}
+.page.is-active .page__inner {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.section__img {
+  display: block;
+  width: var(--page-width);
+  height: var(--page-height);
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center;
+}
+
+/* Contact 页（没有拆分元素）的图片会非常缓慢地轻轻放大，让静止的画面有呼吸感 */
+#contact.is-active .section__img {
+  animation: kenburns 16s ease-out forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.035); }
+}
+
+/* ===== 物品热区：完全透明，鼠标移上去没有任何光圈或高亮 ===== */
+.hotspot {
+  position: absolute;
+  display: block;
+  outline: none;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+}
+
+.hs-cover-book  { left: 420px;  top: 10px;  width: 615px; height: 880px; border-radius: 40px; }
+.hs-cover-vinyl { left: 110px;  top: 460px; width: 360px; height: 360px; border-radius: 50%; }
+.hs-cover-tin   { left: 1035px; top: 135px; width: 345px; height: 290px; border-radius: 60px; }
+
+.hs-intro-vinyl { left: 15px;   top: 425px; width: 160px; height: 460px; border-radius: 100px; }
+.hs-intro-tin   { left: 1372px; top: 128px; width: 68px;  height: 305px; border-radius: 60px; }
+
+.tag-nav__link { border-radius: 999px; }
+.tag-nav__link--about   { left: 245px; top: 114px; width: 92px;  height: 40px; }
+.tag-nav__link--project { left: 262px; top: 158px; width: 100px; height: 40px; }
+.tag-nav__link--contact { left: 280px; top: 204px; width: 112px; height: 40px; }
+
+.hs-about-vinyl { left: 0;     top: 0;     width: 345px; height: 900px; border-radius: 0 345px 345px 0; }
+.hs-about-book  { left: 1295px; top: 0;     width: 145px; height: 240px; border-radius: 0 0 0 40px; }
+.hs-about-tin   { left: 1345px; top: 540px; width: 95px;  height: 305px; border-radius: 60px 0 0 60px; }
+
+.hs-project-vinyl { left: 0;     top: 445px; width: 220px; height: 455px; border-radius: 0 220px 220px 0; }
+.hs-project-book  { left: 1180px; top: 0;     width: 260px; height: 570px; border-radius: 0 0 0 40px; }
+
+/* ===== Contact：电话听筒从上方慢慢垂下来，停稳后轻轻晃动 ===== */
+.contact-phone {
+  position: absolute;
+  left: 140px;
+  top: 0;
+  width: 180px;
+  height: 690px;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transform: translateY(-760px);
+  transition: transform 1.8s var(--ease-soft);
+  will-change: transform;
+}
+.page.is-active .contact-phone {
+  transform: translateY(0);
+  transition-delay: .5s;
+  animation: phone-swing 3.2s ease-in-out 2.4s;
+}
+@keyframes phone-swing {
+  0%   { transform: translateY(0) rotate(0deg); }
+  20%  { transform: translateY(0) rotate(2.2deg); }
+  45%  { transform: translateY(0) rotate(-1.6deg); }
+  70%  { transform: translateY(0) rotate(.8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ===== 底部页码点 ===== */
+.dots {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 10;
+}
+.dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid rgba(90, 58, 42, .55);
+  border-radius: 50%;
+  background: rgba(246, 234, 217, .7);
+  transition: transform .3s ease, background-color .3s ease;
+}
+.dots button:hover { transform: scale(1.3); }
+.dots button.is-active {
+  background: var(--ink);
+  transform: scale(1.35);
+}
+
+/* ===== 开场提示 ===== */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(246, 234, 217, .75);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: .04em;
+  pointer-events: none;
+  transition: opacity .8s ease;
+  z-index: 10;
+}
+.hint.is-hidden { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .track, .page__inner, .contact-phone, .bg, .el { transition: none !important; }
+  .contact-phone { transform: translateY(0) !important; animation: none !important; }
+  #contact.is-active .section__img { animation: none !important; }
+  .el { transform: none !important; animation: none !important; }
+}
 
 /* ===== 拆出来的小元素：翻到这一页时依次入场 ===== */
 .el {
@@ -19,6 +224,7 @@
   filter: drop-shadow(0 10px 16px rgba(60, 30, 10, .28));
   transition: transform 1.1s var(--ease-soft), opacity .6s ease;
 }
+/* 位置和尺寸 = 它在 Figma 画板里的原始位置，入场结束后严丝合缝地落回原处 */
 .el-c-book  { left: 410px;  top: 0;     width: 640px; height: 900px; transform: translateY(108%); }
 .el-c-tin   { left: 1025px; top: 120px; width: 375px; height: 325px; transform: translate(-55%, -150%) rotate(-12deg); }
 .el-c-vinyl { left: 40px;   top: 370px; width: 385px; height: 530px; transform: translateX(-135%); }
@@ -28,17 +234,23 @@
 .el-p-vinyl { left: 0;      top: 430px; width: 230px; height: 470px; transform: translateX(-135%); }
 .el-p-book  { left: 1170px; top: 0;     width: 270px; height: 585px; transform: translateX(135%); }
 
+/* 封面：本子先从下方推上来 → 铁盒从上方落下 → 黑胶从左边滑进来 */
 .page.is-active .el-c-book  { transition-delay: .15s; }
 .page.is-active .el-c-tin   { transition-delay: .65s; }
 .page.is-active .el-c-vinyl { transition-delay: 1s; }
+/* 其他页：跳转用的小元素跟着进场 */
 .page.is-active .el-i-tin   { transition-delay: .55s; }
 .page.is-active .el-a-book  { transition-delay: .45s; }
 .page.is-active .el-a-tin   { transition-delay: .7s; }
 .page.is-active .el-p-vinyl { transition-delay: .45s; }
 .page.is-active .el-p-book  { transition-delay: .7s; }
+
 .page.is-active .el { transform: none; }
 
-.page.is-active .el-c-vinyl { animation: vinyl-settle 1.8s ease-in-out 2.1s; }
+/* 黑胶落位后像被放上的唱片一样轻轻晃两下 */
+.page.is-active .el-c-vinyl {
+  animation: vinyl-settle 1.8s ease-in-out 2.1s;
+}
 @keyframes vinyl-settle {
   0%   { transform: rotate(0deg); }
   25%  { transform: rotate(-3.5deg); }
@@ -46,8 +258,10 @@
   80%  { transform: rotate(-.8deg); }
   100% { transform: rotate(0deg); }
 }
+
+/* 鼠标移到可点击的物品上：小元素轻轻抬起 */
 .el.is-hover { transform: scale(1.035) !important; transition-delay: 0s !important; animation: none !important; }
 
-/* 鼠标：复古铜色马蹄铁（28px 小图） */
+/* ===== 鼠标：复古铜色马蹄铁（28px 小图） ===== */
 :root { --cursor-horseshoe: url("horseshoe.png") 14 14, auto; }
 html, body, a, button, .hotspot, .dots button { cursor: var(--cursor-horseshoe); }
