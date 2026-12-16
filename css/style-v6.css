@@ -233,9 +233,13 @@ html, body {
 .page.is-active .el-p-vinyl,
 .page.is-active .el-p-book { transform: none; }
 
-.el.is-hover { transform: scale(1.035); }
-.el-a-book.is-hover, .el-a-tin.is-hover,
-.el-i-tin.is-hover, .el-p-vinyl.is-hover, .el-p-book.is-hover { transform: scale(1.035); transition-delay: 0s; }
+/* 鼠标移到可点击的物品上：小元素轻轻抬起 */
+.el.is-hover,
+.page.is-active .el-i-tin.is-hover,
+.page.is-active .el-a-book.is-hover,
+.page.is-active .el-a-tin.is-hover,
+.page.is-active .el-p-vinyl.is-hover,
+.page.is-active .el-p-book.is-hover { transform: scale(1.035); transition-delay: 0s; }
 
 .el-c-vinyl.is-hover {
   transform: scale(1.05);
@@ -247,7 +251,7 @@ html, body {
   70%  { transform: scale(1.05) rotate(-4deg); }
   100% { transform: scale(1.05) rotate(0deg); }
 }
-.el-p-vinyl.is-hover {
+.page.is-active .el-p-vinyl.is-hover {
   transform: scale(1.06);
   animation: vinyl-nudge 1.1s var(--ease-soft);
 }
